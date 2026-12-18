@@ -10,25 +10,32 @@ const projects = [
     linkText: "View project"
   },
   {
-    title: "Recipe page (planned)",
-    description: "A simple page with ingredients and cooking steps.",
+    title: "Recipe page",
+    description: "A cookbook-style page for Pesarattu, built with HTML and CSS.",
     tags: ["HTML/CSS"],
-    link: "#",
-    linkText: "Coming soon"
+    link: "https://github.com/orugantivishnu/recipe-page",
+    linkText: "View repo"
   },
   {
-    title: "Landing page (planned)",
-    description: "A one-page introduction to a product.",
+    title: "Landing page",
+    description: "A bold one-page landing site for an imaginary study planner.",
     tags: ["HTML/CSS"],
-    link: "#",
-    linkText: "Coming soon"
+    link: "https://github.com/orugantivishnu/landing-page",
+    linkText: "View repo"
   },
   {
-    title: "To-do list app (planned)",
-    description: "A small app to add and remove tasks with JavaScript.",
+    title: "To-do app",
+    description: "Add, complete and delete tasks. Saved in the browser with localStorage.",
     tags: ["JavaScript"],
-    link: "#",
-    linkText: "Coming soon"
+    link: "https://github.com/orugantivishnu/todo-app",
+    linkText: "View repo"
+  },
+  {
+    title: "CSS practice",
+    description: "Box model, flexbox, grid and transitions on one graph-paper page.",
+    tags: ["HTML/CSS"],
+    link: "https://github.com/orugantivishnu/css-practice",
+    linkText: "View repo"
   }
 ];
 
