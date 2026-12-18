@@ -8,6 +8,15 @@
   --font: "Segoe UI", system-ui, sans-serif;
 }
 
+/* Dark theme: the .dark class on body swaps the colour variables */
+body.dark {
+  --bg: #14181a;
+  --surface: #1f2527;
+  --text: #e8ebe9;
+  --accent: #7fc3a0;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
 /* Box model: width includes padding and border */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -40,16 +49,21 @@ header {
 header a { text-decoration: none; }
 .brand { font-weight: 700; color: var(--text); }
 
+.header-actions { display: flex; gap: 0.5rem; }
+
+.theme-toggle,
 .menu-toggle {
-  font-size: 1.5rem;
+  font: inherit;
   line-height: 1;
-  padding: 0.25rem 0.6rem;
+  padding: 0.4rem 0.7rem;
   background: none;
   color: var(--text);
   border: 1px solid var(--text);
   border-radius: 6px;
   cursor: pointer;
 }
+
+.menu-toggle { font-size: 1.4rem; padding: 0.25rem 0.6rem; }
 
 /* Nav is hidden on mobile until the "open" class is added by JavaScript */
 nav {
@@ -118,6 +132,21 @@ h2 { margin-bottom: 1.5rem; }
 .card:hover { transform: translateY(-4px); }
 .card a { margin-top: auto; }
 
+.repo-meta { font-size: 0.9rem; }
+
+.repo-tools { margin-bottom: 1.5rem; }
+
+#language-filter {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+#repo-status { margin-bottom: 1rem; }
+
 #contact ul {
   display: flex;
   flex-wrap: wrap;
@@ -134,9 +163,11 @@ footer { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 @media (min-width: 700px) {
   header { padding: 1rem 2rem; }
 
+  .header-actions { order: 3; }
   .menu-toggle { display: none; }
 
   nav {
+    order: 2;
     display: flex;
     flex-basis: auto;
     flex-direction: row;

@@ -10,10 +10,14 @@
 <body>
   <header>
     <a class="brand" href="#about">Vishnu Vardhan</a>
-    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+    </div>
     <nav id="site-nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#repos">Repos</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -34,6 +38,16 @@
         <button type="button" class="filter" data-filter="JavaScript" aria-pressed="false">JavaScript</button>
       </div>
       <div class="cards" id="project-list"></div>
+    </section>
+
+    <section id="repos">
+      <h2>My GitHub Repos</h2>
+      <p id="repo-status" role="status">Loading...</p>
+      <div class="repo-tools" id="repo-tools" hidden>
+        <label for="language-filter">Language:</label>
+        <select id="language-filter"></select>
+      </div>
+      <div class="cards" id="repo-list"></div>
     </section>
 
     <section id="contact">
