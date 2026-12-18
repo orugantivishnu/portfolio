@@ -173,3 +173,59 @@ async function loadRepos() {
 languageFilter.addEventListener("change", () => renderRepos(languageFilter.value));
 
 loadRepos();
+
+// ---------- Contact form validation ----------
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+
+const validators = {
+  name: (value) => (value.trim() ? "" : "Please enter your name."),
+  email: (value) => {
+    if (!value.trim()) return "Please enter your email address.";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ? "" : "Please enter a valid email, like name@example.com.";
+  },
+  message: (value) => {
+    const length = value.trim().length;
+    if (length === 0) return "Please write a message.";
+    return length >= 20 ? "" : "Your message is too short. Please write at least 20 characters (now " + length + ").";
+  }
+};
+
+function checkField(field) {
+  const error = validators[field.name](field.value);
+  document.querySelector("#" + field.id + "-error").textContent = error;
+  field.setAttribute("aria-invalid", error ? "true" : "false");
+  return error === "";
+}
+
+const fields = [...contactForm.querySelectorAll("input, textarea")];
+
+// Re-check a field after the visitor leaves it, so errors appear early and clear when fixed
+fields.forEach((field) => {
+  field.addEventListener("blur", () => checkField(field));
+  field.addEventListener("input", () => {
+    if (field.getAttribute("aria-invalid") === "true") checkField(field);
+  });
+});
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formStatus.textContent = "";
+  formStatus.classList.remove("success");
+
+  const results = fields.map((field) => ({ field, valid: checkField(field) }));
+  const firstInvalid = results.find((r) => !r.valid);
+
+  if (firstInvalid) {
+    formStatus.textContent = "Please fix the errors above and try again.";
+    firstInvalid.field.focus();
+    return;
+  }
+
+  const name = contactForm.elements.name.value.trim();
+  contactForm.reset();
+  fields.forEach((field) => field.removeAttribute("aria-invalid"));
+  formStatus.classList.add("success");
+  formStatus.textContent =
+    "Thanks, " + name + "! Your message looks good. This demo form does not send emails yet, so please write to orugantivishnu57@gmail.com.";
+});

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
     <a class="brand" href="#about">Vishnu Vardhan</a>
     <div class="header-actions">
@@ -22,7 +23,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section id="about" class="about">
       <div>
         <h1>Hi, I’m Oruganti Venkata Vishnu Vardhan Babu.</h1>
@@ -32,7 +33,7 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <div class="filters" aria-label="Filter projects">
+      <div class="filters" role="group" aria-label="Filter projects">
         <button type="button" class="filter active" data-filter="All" aria-pressed="true">All</button>
         <button type="button" class="filter" data-filter="HTML/CSS" aria-pressed="false">HTML/CSS</button>
         <button type="button" class="filter" data-filter="JavaScript" aria-pressed="false">JavaScript</button>
@@ -53,10 +54,30 @@
     <section id="contact">
       <h2>Contact</h2>
       <p>Want to work together or say hello?</p>
-      <ul>
+      <ul class="contact-links">
         <li><a href="mailto:orugantivishnu57@gmail.com">orugantivishnu57@gmail.com</a></li>
         <li><a href="https://github.com/orugantivishnu">GitHub</a></li>
       </ul>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="message">Message (at least 20 characters)</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error"></p>
+        </div>
+        <button type="submit" class="submit">Send message</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
